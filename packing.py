@@ -48,7 +48,7 @@ def solve_exact(sizes, capacity, time_limit=20):
                  total size in truck j <= capacity * y[j]
     """
     n = len(sizes)
-    max_trucks = n  # worst case: one item per truck
+    max_trucks = len(first_fit_decreasing(sizes, capacity))  # upper bound from FFD
     m = cp_model.CpModel()
     x = {(i, j): m.NewBoolVar(f"x_{i}_{j}") for i in range(n) for j in range(max_trucks)}
     y = [m.NewBoolVar(f"y_{j}") for j in range(max_trucks)]
@@ -57,6 +57,9 @@ def solve_exact(sizes, capacity, time_limit=20):
         m.AddExactlyOne(x[i, j] for j in range(max_trucks))
     for j in range(max_trucks):
         m.Add(sum(sizes[i] * x[i, j] for i in range(n)) <= capacity * y[j])
+    # Tested "no gaps" symmetry breaking (see experiment.py): no clear extra benefit, so it is off.
+    # for j in range(max_trucks - 1):
+    #     m.Add(y[j] >= y[j + 1])
 
     m.Minimize(sum(y))
 
@@ -76,7 +79,7 @@ def report(name, plan, sizes, capacity, seconds):
 
 
 if __name__ == "__main__":
-    sizes, capacity = make_instance(n_items=40, capacity=100, seed=1)
+    sizes, capacity = make_instance(n_items=40, capacity=100, seed=2)
     lower_bound = -(-sum(sizes) // capacity)  # ceil(total / capacity)
     print(f"{len(sizes)} parcels, total volume {sum(sizes)}, truck capacity {capacity}")
     print(f"Simple lower bound on trucks: {lower_bound}\n")
