@@ -1,4 +1,13 @@
-# Packing model for reusable packages (1D bin packing)
+# Optimisation models for reusable packaging in e-commerce logistics
+
+Learning projects with **synthetic data** (OR-Tools, Python):
+
+| Project | Folder | Topic |
+|---|---|---|
+| 1 | this folder (root) | 1D bin packing: how many trucks do the parcels need? |
+| 2 | [`02_return_points/`](02_return_points/) | Where to open return points (p-median) and how a van collects the packages (CVRP) |
+
+# Project 1: packing model for reusable packages (1D bin packing)
 
 A learning project: pack parcels into as few trucks as possible. All data is **synthetic** (random parcel sizes 10 to 60, truck capacity 100).
 
