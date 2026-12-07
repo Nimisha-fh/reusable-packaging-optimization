@@ -6,6 +6,7 @@ Learning projects with **synthetic data** (OR-Tools, Python):
 |---|---|---|
 | 1 | this folder (root) | 1D bin packing: how many trucks do the parcels need? |
 | 2 | [`02_return_points/`](02_return_points/) | Where to open return points (p-median) and how a van collects the packages (CVRP) |
+| 3 | [`03_incentives/`](03_incentives/) | How high should a return reward be? (simulation of a leader-follower game) |
 
 # Project 1: packing model for reusable packages (1D bin packing)
 
