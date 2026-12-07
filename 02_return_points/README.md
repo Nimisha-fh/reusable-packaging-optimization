@@ -56,12 +56,31 @@ The van starts at a depot, visits every return point exactly once in some trip a
 
 ![OR-Tools routes](routes_ortools.png)
 
+### Own MILP model for the routes (`cvrp_milp.py`)
+To check the library result, I wrote my own model with OR-Tools CP-SAT:
+- **Arc variables** `x[i,j]` = 1 if the van drives directly from point i to point j (depot = 0).
+- **Rule 1:** every return point has exactly one arrow in and one arrow out.
+- **Load counter** `u[j]` with `u[j] >= u[i] + packages[j]` whenever arrow i -> j is used, and `u <= 20`. One rule removes loops that do not pass the depot and enforces the capacity.
+- Objective: minimise total distance (distances rounded to 0.01 km for integer arithmetic).
+
+`load_counter_demo.py` is a small step-by-step dry run of the counter for a good route and a loop.
+
+**Result (same generator, different numbers of points):**
+
+| Points | Greedy | OR-Tools routing | Own MILP | MILP status | MILP time |
+|---|---|---|---|---|---|
+| 6 | 32.1 | 32.1 | 32.0 | OPTIMAL | 0.0 s |
+| 8 | 41.7 | 37.7 | 37.7 | OPTIMAL | 0.0 s |
+| 10 | 56.5 | 47.2 | 47.2 | OPTIMAL | 0.2 s |
+| 12 | 63.2 | 54.6 | 54.6 | OPTIMAL | 1.0 s |
+
+For the 12-point instance the model proves that 54.6 km is the shortest possible plan (for distances rounded to 0.01 km). The 6-point difference (32.1 vs 32.0) is only rounding in the routing library, which uses whole numbers.
+
 ## Limitations
 - Synthetic, small instances. The results show how the methods work, not how a real network behaves.
 - The CVRP comparison uses **one** instance and one run. Conclusions about "better than greedy" would need many instances.
-- The OR-Tools routing solver is a heuristic with a time limit. It does **not** prove optimality, so 54.6 km is a good plan, not a proven best plan. The p-median models, in contrast, are solved to proven optimality.
+- The OR-Tools routing solver is a heuristic with a time limit and gives no proof. The proof for 54.6 km comes from my own MILP (`cvrp_milp.py`), and only for these instances of up to 12 points. Exact models like this get slow quickly when the number of points grows, so larger problems need heuristics.
 - Customers are assigned to their nearest open site by the model; no customer behaviour (will they actually return the package?) is modelled yet.
-- The CVRP uses the OR-Tools library solver; the arc-variable MILP formulation is not implemented here.
 
 ## Run (Windows)
 From the repository root, with the environment from the main README:
@@ -71,3 +90,5 @@ From the repository root, with the environment from the main README:
     ..\.venv\Scripts\python.exe pmedian_map.py
     ..\.venv\Scripts\python.exe cvrp.py
     ..\.venv\Scripts\python.exe show_cvrp.py
+    ..\.venv\Scripts\python.exe cvrp_milp.py
+    ..\.venv\Scripts\python.exe load_counter_demo.py
