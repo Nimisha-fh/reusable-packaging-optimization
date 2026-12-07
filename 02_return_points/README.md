@@ -74,7 +74,7 @@ To check the library result, I wrote my own model with OR-Tools CP-SAT:
 | 10 | 56.5 | 47.2 | 47.2 | OPTIMAL | 0.2 s |
 | 12 | 63.2 | 54.6 | 54.6 | OPTIMAL | 1.0 s |
 
-For the 12-point instance the model proves that 54.6 km is the shortest possible plan (for distances rounded to 0.01 km). The 6-point difference (32.1 vs 32.0) is only rounding in the routing library, which uses whole numbers.
+For the 12-point instance the model proves that 54.6 km is the shortest possible plan (for distances rounded to 0.01 km). The 6-point difference (32.1 vs 32.0) is below 0.1 km; I did not investigate it further (the MILP objective uses distances rounded to 0.01 km, the routing table uses the exact route length).
 
 ## Limitations
 - Synthetic, small instances. The results show how the methods work, not how a real network behaves.
