@@ -76,6 +76,21 @@ To check the library result, I wrote my own model with OR-Tools CP-SAT:
 
 For the 12-point instance the model proves that 54.6 km is the shortest possible plan (for distances rounded to 0.01 km). The 6-point difference (32.1 vs 32.0) is below 0.1 km; I did not investigate it further (the MILP objective uses distances rounded to 0.01 km, the routing table uses the exact route length).
 
+### Local search written by hand (`local_search.py`)
+To see what the routing library does inside, I wrote a simple local search. Starting from the greedy plan, it tries small changes (move a point to another place or trip, swap two points, reverse a part of a trip) and keeps the best change as long as the total distance gets shorter and no trip exceeds 20 packages. It stops at a local optimum. A second version restarts from 30 random plans and keeps the best.
+
+On the 12-point instance of this README it improved the greedy plan from 63.2 km to 54.6 km in 5 kept changes. Over 10 random synthetic instances with 12 points each (the exact optimum from `cvrp_milp.py` is known for all of them):
+
+| Method | Average km | Above exact optimum |
+|---|---|---|
+| Greedy | 58.4 | +21.7 % |
+| Local search from the greedy plan | 49.9 | +4.1 % |
+| Local search, 30 random restarts | 48.0 | +0.0 % |
+| OR-Tools routing (3 s) | 48.0 | +0.0 % |
+| Own MILP (proven optimum) | 48.0 | |
+
+With restarts, the local search reached the optimal plan in 10 of 10 instances (one instance differs by 0.02 km only because the MILP rounds distances to 0.01 km). Limits: 12 points only, synthetic data, one fixed set of moves; results for large instances are not tested.
+
 ## Limitations
 - Synthetic, small instances. The results show how the methods work, not how a real network behaves.
 - The CVRP comparison uses **one** instance and one run. Conclusions about "better than greedy" would need many instances.
@@ -92,3 +107,4 @@ From the repository root, with the environment from the main README:
     ..\.venv\Scripts\python.exe show_cvrp.py
     ..\.venv\Scripts\python.exe cvrp_milp.py
     ..\.venv\Scripts\python.exe load_counter_demo.py
+    ..\.venv\Scripts\python.exe local_search.py
