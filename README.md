@@ -63,3 +63,6 @@ Compared with fixed boxes of size 20, 40 and 60, adaptable sizes needed on avera
     .venv\Scripts\python.exe packing.py
     .venv\Scripts\python.exe exercises.py
     .venv\Scripts\python.exe experiment.py
+
+## Notes on the development of this project
+I wrote and ran the experiments and I can explain every model and result. I used an AI assistant (Claude) as a tutor while learning and for code suggestions and debugging; I reviewed, tested and adapted the code myself. All data is synthetic.
